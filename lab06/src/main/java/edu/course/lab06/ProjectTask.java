@@ -5,9 +5,9 @@ import java.util.Objects;
 public final class ProjectTask {
     private final long id;
     private final String title;
-    private final String status;    // например BACKLOG, IN_PROGRESS, DONE
-    private final String category;  // например DEV, QA, DOCS
-    private final int effort;       // трудоёмкость, человеко-часы
+    private final String status;
+    private final String category;
+    private final int effort;
 
     public ProjectTask(long id, String title, String status, String category, int effort) {
         this.id = id;
