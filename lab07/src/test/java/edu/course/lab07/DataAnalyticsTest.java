@@ -118,14 +118,13 @@ class DataAnalyticsTest {
     @Test
     void sorted_twoKeys_andTieBreak() {
         List<Task> in = List.of(
-                t("Z", "backend", TaskStatus.NEW, 3),   // backend, 3
-                t("Y", "backend", TaskStatus.NEW, 5),   // backend, 5
-                t("X", "backend", TaskStatus.NEW, 5),   // backend, 5 (tie по effort → title)
-                t("W", "frontend", TaskStatus.NEW, 1)   // frontend, 1
+                t("Z", "backend", TaskStatus.NEW, 3),
+                t("Y", "backend", TaskStatus.NEW, 5),
+                t("X", "backend", TaskStatus.NEW, 5),
+                t("W", "frontend", TaskStatus.NEW, 1)
         );
         List<String> order = DataAnalytics.sortedByCategoryAndEffort(in)
                 .stream().map(Task::title).toList();
-        // backend: 5 (X), 5 (Y) — по title; затем 3 (Z); затем frontend
         assertEquals(List.of("X", "Y", "Z", "W"), order);
     }
 

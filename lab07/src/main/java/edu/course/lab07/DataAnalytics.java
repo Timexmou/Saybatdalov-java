@@ -53,4 +53,13 @@ public final class DataAnalytics {
                 .sorted(byCategory.thenComparing(byEffortDesc).thenComparing(byTitle))
                 .toList();
     }
+    public static Map<String, Double> averageEffortByCategory(List<Task> tasks) {
+        return tasks.stream()
+                .map(t -> new java.util.AbstractMap.SimpleEntry<>(
+                        t.category().trim().toUpperCase(), t.effort()))
+                .collect(Collectors.groupingBy(
+                        java.util.Map.Entry::getKey,
+                        Collectors.averagingInt(java.util.Map.Entry::getValue)
+                ));
+    }
 }
